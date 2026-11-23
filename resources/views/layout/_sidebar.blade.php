@@ -1,4 +1,4 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="light">
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
@@ -55,7 +55,7 @@
                 <a href="/mylist" class="nav-link">
                   <i class="nav-icon bi bi-list-check"></i>
                   <p>
-                    My List
+                    Creator List
                   </p>
                 </a>
               </li>

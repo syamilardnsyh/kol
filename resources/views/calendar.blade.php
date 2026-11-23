@@ -4,33 +4,84 @@
 <style>
     .calendar-card {
         border-radius: 16px;
-        background-color: #fffffffa;
+        background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+        border: 1px solid #fbcfe8 !important;
     }
     .fc-theme-standard .fc-scrollgrid { border: none; }
-    .fc-theme-standard td, .fc-theme-standard th { border-color: #f1f1f1; padding: 4px; }
-    .fc-daygrid-day-frame { border: 1px solid #e9ecef; border-radius: 8px; min-height: 100px; }
+    .fc-theme-standard td, .fc-theme-standard th { border: none; padding: 4px; }
     
-    /* Highlight khusus tanggal hari ini */
+    /* Header nama hari (Sun, Mon, dst) */
+    .fc-col-header-cell-cushion {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 8px 0;
+    }
+
+    /* Kotak tanggal */
+    .fc-daygrid-day-frame {
+        background-color: #ffffff;
+        border: 1px solid #dbeafe;
+        border-radius: 10px;
+        min-height: 100px;
+        transition: all 0.2s ease;
+    }
+    .fc-daygrid-day-frame:hover {
+        border-color: #f472b6;
+        box-shadow: 0 4px 10px rgba(236, 72, 153, 0.12);
+    }
+
+    /* Angka tanggal */
+    .fc-daygrid-day-number {
+        color: #1e3a8a;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px !important;
+    }
+
+    /* Highlight khusus tanggal hari ini (Pink) */
+    .fc-day-today {
+        background-color: transparent !important;
+    }
     .fc-day-today .fc-daygrid-day-frame { 
-        background-color: rgba(32, 201, 151, 0.05) !important; 
-        border: 2px solid #20c997 !important; 
+        background-color: #fdf2f8 !important; 
+        border: 2px solid #ec4899 !important; 
+    }
+    .fc-day-today .fc-daygrid-day-number {
+        color: #db2777;
+        font-weight: 800;
     }
     
-    /* Tombol navigasi kalender */
+    /* Tombol navigasi kalender (Biru & Pink) */
     .fc .fc-button-primary { 
-        background-color: #ffffff; 
-        color: #495057; 
-        border: 1px solid #dee2e6; 
+        background-color: #3b82f6; 
+        color: #ffffff; 
+        border: none; 
         border-radius: 50px; 
+        padding: 6px 16px;
+        font-weight: 500;
         text-transform: capitalize;
+        transition: all 0.2s ease;
     }
-    .fc .fc-button-primary:hover { background-color: #f8f9fa; color: #212529; }
-    .fc .fc-button-primary:not(:disabled).fc-button-active { 
-        background-color: #20c997; 
-        color: white; 
-        border-color: #20c997; 
+    .fc .fc-button-primary:hover { 
+        background-color: #ec4899; 
+        color: #ffffff; 
     }
-    .fc-toolbar-title { font-weight: bold; color: #343a40; }
+    .fc .fc-button-primary:not(:disabled).fc-button-active,
+    .fc .fc-button-primary:not(:disabled):active { 
+        background-color: #db2777; 
+        color: #ffffff; 
+    }
+    .fc .fc-button-primary:disabled {
+        background-color: #93c5fd;
+        opacity: 0.7;
+    }
+
+    /* Judul Bulan & Tahun */
+    .fc-toolbar-title { 
+        font-weight: 800; 
+        color: #1e40af; 
+    }
 </style>
 
 <div class="container-fluid px-4 py-3">
