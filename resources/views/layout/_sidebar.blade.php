@@ -70,7 +70,7 @@
               </li>
               </li>
               <li class="nav-item">
-                <a href="/campaign" class="nav-link">
+                <a href="/campaigns" class="nav-link">
                   <i class="nav-icon bi bi-megaphone-fill"></i>
                   <p>
                     Campaign
