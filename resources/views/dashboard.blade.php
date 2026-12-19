@@ -29,7 +29,7 @@
         <div class="col-lg-3 col-6">
           <div class="small-box text-bg-primary">
             <div class="inner">
-              <h3>150</h3>
+              <h3>{{$totalCreators}}</h3>
               <p>Creator List</p>
             </div>
             <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -59,7 +59,7 @@
         <div class="col-lg-3 col-6">
           <div class="small-box text-bg-warning">
             <div class="inner">
-              <h3>44</h3>
+              <h3>{{$totalUsers}}</h3>
               <p>User Registrations</p>
             </div>
             <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -75,7 +75,7 @@
         <div class="col-lg-3 col-6">
           <div class="small-box text-bg-danger">
             <div class="inner">
-              <h3>65</h3>
+              <h3>{{$visitorsToday}}</h3>
               <p>Pengunjung hari ini</p>
             </div>
             <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
