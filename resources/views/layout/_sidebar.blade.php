@@ -24,7 +24,7 @@
             type="search"
             id="sidebar-search-input"
             class="form-control form-control-sm"
-            placeholder="Filter menu…"
+            placeholder="Search..."
             autocomplete="off"
             data-lte-toggle="sidebar-search"
             data-lte-target="#navigation"
@@ -81,3 +81,30 @@
             <!--end::Sidebar Menu-->
         <!--end::Sidebar Wrapper-->
       </aside>
+
+      <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('sidebar-search-input');
+    const emptyMessage = document.querySelector('[data-lte-search-empty]');
+    const navList = document.querySelector('#navigation') || document.querySelector('.sidebar-menu');
+
+    if (!searchInput || !navList) return;
+
+    searchInput.addEventListener('input', function () {
+      const keyword = this.value.toLowerCase().trim();
+      const items = navList.querySelectorAll('.nav-item');
+      let matchCount = 0;
+
+      items.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        const isMatch = text.includes(keyword);
+        item.style.display = isMatch ? '' : 'none';
+        if (isMatch) matchCount++;
+      });
+
+      if (emptyMessage) {
+        emptyMessage.hidden = matchCount > 0;
+      }
+    });
+  });
+</script>
