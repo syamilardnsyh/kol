@@ -59,4 +59,12 @@ class CreatorListController extends Controller
 
         return redirect('/mylist')->with('success', 'List berhasil dihapus!');
     }
+
+    public function destroyCreator($id)
+    {
+        $creator = Creator::findOrFail($id);
+        $creator->delete();
+
+        return back()->with('success', 'Creator berhasil dihapus!');
+    }
 }

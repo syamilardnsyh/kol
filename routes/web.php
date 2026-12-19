@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CreatorListController;
+use App\Http\Controllers\Creator;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,5 +34,6 @@ Route::get('/mylist', function () {
 
 Route::get('/mylist', [CreatorListController::class, 'index']);
 Route::post('/mylist/lists', [CreatorListController::class, 'storeList']);
-Route::post('/mylist/creators', [CreatorListController::class, 'storeCreator']);
+Route::post('/mylist/creators', [CreatorListController::class, 'storeCreator'])->name('creators.store');
 Route::delete('/mylist/lists/{id}', [CreatorListController::class, 'destroyList'])->name('lists.destroy');
+Route::delete('/mylist/creators/{id}', [CreatorListController::class, 'destroyCreator'])->name('creators.destroy');

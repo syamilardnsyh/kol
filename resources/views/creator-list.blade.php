@@ -155,12 +155,12 @@
             <table class="table table-hover align-middle mb-0 bg-white">
               <thead class="table-light text-muted" style="font-size: 0.78rem;">
                 <tr>
-                  <th style="width: 40px;"><input type="checkbox" class="form-check-input" id="checkAll" /></th>
                   <th>NAME</th>
                   <th class="text-end">FOLLOWERS</th>
                   <th class="text-end">ENGAGEMENT (%)</th>
                   <th>EMAIL</th>
                   <th>NOTES</th>
+                  <th class="text-center" style="width: 70px;">AKSI</th>
                 </tr>
               </thead>
               <tbody id="creatorTableBody" style="font-size: 0.9rem;"></tbody>
@@ -204,54 +204,61 @@
         <h5 class="modal-title fw-bold">Tambah Creator</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <form id="addCreatorForm">
-        <div class="modal-body">
-          <div class="mb-3">
-            <label class="form-label">Masukkan ke List</label>
-            <select name="creator_list_id" id="creatorListSelect" class="form-select" required>
-              @forelse ($lists as $list)
-              <option value="{{ $list->id }}">{{ $list->name }}</option>
-              @empty
-              <option value="" disabled selected>Buat list terlebih dahulu</option>
-              @endforelse
-            </select>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Nama Creator</label>
-            <input type="text" id="creatorName" class="form-control" placeholder="Contoh: Fahri Sutedja" required />
-          </div>
-          <div class="row g-2 mb-3">
-            <div class="col-4">
-              <label class="form-label">Platform</label>
-              <select id="creatorPlatform" class="form-select">
-                <option value="instagram">Instagram</option>
-                <option value="tiktok">TikTok</option>
-                <option value="youtube">YouTube</option>
-              </select>
-            </div>
-            <div class="col-4">
-              <label class="form-label">Followers</label>
-              <input type="text" id="creatorFollowers" class="form-control" placeholder="16.8K" required />
-            </div>
-            <div class="col-4">
-              <label class="form-label">Engagement (%)</label>
-              <input type="number" step="0.01" id="creatorEngagement" class="form-control" placeholder="1.25" required />
-            </div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Email (Opsional)</label>
-            <input type="email" id="creatorEmail" class="form-control" placeholder="creator@email.com" />
-          </div>
-          <div class="mb-2">
-            <label class="form-label">Notes (Opsional)</label>
-            <input type="text" id="creatorNotes" class="form-control" placeholder="Catatan ratecard / niche..." />
-          </div>
-        </div>
-        <div class="modal-footer border-top-0 pt-0">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary px-4">Simpan</button>
-        </div>
-      </form>
+      @php
+  $storeCreatorUrl = \Illuminate\Support\Facades\Route::has('creators.store')
+    ? route('creators.store')
+    : url('/mylist/creators');
+@endphp
+
+<form action="{{ $storeCreatorUrl }}" method="POST">
+  @csrf
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label">Masukkan ke List</label>
+      <select name="creator_list_id" id="creatorListSelect" class="form-select" required>
+        @forelse ($lists as $list)
+          <option value="{{ $list->id }}">{{ $list->name }}</option>
+        @empty
+          <option value="" disabled selected>Buat list terlebih dahulu</option>
+        @endforelse
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nama Creator</label>
+      <input type="text" name="name" class="form-control" placeholder="Contoh: Fahri Sutedja" required />
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-4">
+        <label class="form-label">Platform</label>
+        <select name="platform" class="form-select">
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+      </div>
+      <div class="col-4">
+        <label class="form-label">Followers</label>
+        <input type="text" name="followers" class="form-control" placeholder="16.8K" required />
+      </div>
+      <div class="col-4">
+        <label class="form-label">Engagement (%)</label>
+        <input type="number" step="0.01" name="engagement" class="form-control" placeholder="1.25" value="0" />
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email (Opsional)</label>
+      <input type="email" name="email" class="form-control" placeholder="creator@email.com" />
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Notes (Opsional)</label>
+      <input type="text" name="notes" class="form-control" placeholder="Catatan ratecard / niche..." />
+    </div>
+  </div>
+  <div class="modal-footer border-top-0 pt-0">
+    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+    <button type="submit" class="btn btn-primary px-4">Simpan</button>
+  </div>
+</form>
     </div>
   </div>
 </div>
@@ -260,6 +267,10 @@
   $destroyUrlTemplate = \Illuminate\Support\Facades\Route::has('lists.destroy')
     ? route('lists.destroy', '__ID__')
     : url('/mylist/lists/__ID__');
+
+  $destroyCreatorUrlTemplate = \Illuminate\Support\Facades\Route::has('creators.destroy')
+    ? route('creators.destroy', '__ID__')
+    : url('/mylist/creators/__ID__');
 @endphp
 
 <script>
@@ -267,6 +278,7 @@
     const dbLists = @json($lists);
     const creators = @json($creators);
     const destroyUrlTemplate = @json($destroyUrlTemplate);
+    const destroyCreatorUrlTemplate = @json($destroyCreatorUrlTemplate);
 
     const lists = [{ id: 'all', name: 'All Influencers' }, ...dbLists];
 
@@ -284,6 +296,16 @@
     if (!listsContainer) return;
 
     function renderLists(keyword = '') {
+      @if ($errors->any())
+      <div class="alert alert-danger alert-dismissible fade show m-3 mb-0" role="alert">
+      <ul class="mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      @endif
       listsContainer.innerHTML = '';
       lists
         .filter(l => l.name.toLowerCase().includes(keyword.toLowerCase()))
@@ -339,46 +361,58 @@
     }
 
     function renderCreators() {
-      if (!creatorTableBody) return;
-      const search = searchCreatorInput ? searchCreatorInput.value.toLowerCase() : '';
-      const filtered = creators.filter(c => {
-        const matchList = activeListId === 'all' || c.creator_list_id == activeListId;
-        const matchPlatform = activePlatform === 'all' || c.platform === activePlatform;
-        const matchEmail = !onlyWithEmail || (c.email && c.email.trim() !== '');
-        const matchSearch = c.name.toLowerCase().includes(search) || (c.email || '').toLowerCase().includes(search);
-        return matchList && matchPlatform && matchEmail && matchSearch;
-      });
+   if (!creatorTableBody) return;
+   const search = searchCreatorInput ? searchCreatorInput.value.toLowerCase() : '';
+   const filtered = creators.filter(c => {
+     const matchList = activeListId === 'all' || c.creator_list_id == activeListId;
+     const matchPlatform = activePlatform === 'all' || c.platform === activePlatform;
+     const matchEmail = !onlyWithEmail || (c.email && c.email.trim() !== '');
+     const matchSearch = c.name.toLowerCase().includes(search) || (c.email || '').toLowerCase().includes(search);
+     return matchList && matchPlatform && matchEmail && matchSearch;
+   });
 
-      if (showingInfo) {
-        showingInfo.textContent = `Showing ${filtered.length} of ${creators.length}`;
-      }
+   if (showingInfo) {
+     showingInfo.textContent = `Showing ${filtered.length} of ${creators.length}`;
+   }
 
-      if (filtered.length === 0) {
-        creatorTableBody.innerHTML = `
-          <tr>
-            <td colspan="5" class="text-center text-muted py-5">Belum ada creator di list ini.</td>
-          </tr>`;
-        return;
-      }
+   if (filtered.length === 0) {
+     creatorTableBody.innerHTML = `
+       <tr>
+         <td colspan="6" class="text-center text-muted py-5">Belum ada creator di list ini.</td>
+       </tr>`;
+     return;
+   }
 
-      creatorTableBody.innerHTML = filtered.map(c => `
-        <tr>
-          <td>
-            <div class="d-flex align-items-center gap-2">
-              <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random" class="creator-avatar" alt="${c.name}" />
-              <div>
-                <div class="fw-semibold text-dark">${c.name}</div>
-                <span class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-${c.platform}"></i> ${c.platform}</span>
-              </div>
-            </div>
-          </td>
-          <td class="text-end fw-semibold">${c.followers}</td>
-          <td class="text-end">${c.engagement}</td>
-          <td class="text-muted">${c.email || '-'}</td>
-          <td class="text-muted">${c.notes || '<span class="text-secondary opacity-50">-</span>'}</td>
-        </tr>
-      `).join('');
-    }
+   creatorTableBody.innerHTML = filtered.map(c => {
+     const safeAttrName = String(c.name).replace(/"/g, '&quot;');
+     const deleteAction = destroyCreatorUrlTemplate.replace('__ID__', c.id);
+     return `
+     <tr>
+       <td>
+         <div class="d-flex align-items-center gap-2">
+           <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random" class="creator-avatar" alt="${safeAttrName}" />
+           <div>
+             <div class="fw-semibold text-dark">${c.name}</div>
+             <span class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-${c.platform}"></i> ${c.platform}</span>
+           </div>
+         </div>
+       </td>
+       <td class="text-end fw-semibold">${c.followers}</td>
+       <td class="text-end">${c.engagement}</td>
+       <td class="text-muted">${c.email || '-'}</td>
+       <td class="text-muted">${c.notes || '<span class="text-secondary opacity-50">-</span>'}</td>
+       <td class="text-center">
+         <form method="POST" action="${deleteAction}" class="m-0 d-inline delete-creator-form" data-name="${safeAttrName}">
+           <input type="hidden" name="_token" value="{{ csrf_token() }}">
+           <input type="hidden" name="_method" value="DELETE">
+           <button type="submit" class="btn btn-sm text-danger border-0 px-2" title="Hapus Creator">
+             <i class="bi bi-trash"></i>
+           </button>
+         </form>
+       </td>
+     </tr>`;
+   }).join('');
+ }
 
     if (searchListInput) {
       searchListInput.addEventListener('input', e => renderLists(e.target.value));
@@ -404,6 +438,17 @@
       });
     }
 
+    if (creatorTableBody) {
+   creatorTableBody.addEventListener('submit', function (e) {
+     const form = e.target.closest('.delete-creator-form');
+     if (!form) return;
+     const name = form.dataset.name || 'creator ini';
+     if (!confirm(`Yakin ingin menghapus creator "${name}"?`)) {
+       e.preventDefault();
+     }
+   });
+ }
+ 
     renderLists();
     renderCreators();
   });
