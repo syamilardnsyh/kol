@@ -174,6 +174,13 @@
 </main>
 
 <!-- Modal Tambah Tab/List Baru -->
+@php
+  $storeListUrl = \Illuminate\Support\Facades\Route::has('lists.store')
+    ? route('lists.store')
+    : url('/mylist/lists');
+@endphp
+
+<!-- Modal Tambah Tab/List Baru -->
 <div class="modal fade" id="addListModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content border-0 rounded-4 shadow">
@@ -181,17 +188,17 @@
         <h6 class="modal-title fw-bold">Buat List Baru</h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <div id="listsContainer" class="d-flex flex-column gap-1"></div>
-  @csrf
-  <div class="modal-body">
-    <label class="form-label small">Nama List / Tab</label>
-    <input type="text" name="name" class="form-control" placeholder="Contoh: KOL Beauty" required />
-  </div>
-  <div class="modal-footer border-top-0 pt-0">
-    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-    <button type="submit" class="btn btn-primary btn-sm px-3">Simpan</button>
-  </div>
-</form>
+      <form action="{{ $storeListUrl }}" method="POST">
+        @csrf
+        <div class="modal-body">
+          <label class="form-label small">Nama List / Tab</label>
+          <input type="text" name="name" class="form-control" placeholder="Contoh: KOL Beauty" required />
+        </div>
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm px-3">Simpan</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
@@ -448,7 +455,7 @@
      }
    });
  }
- 
+
     renderLists();
     renderCreators();
   });
