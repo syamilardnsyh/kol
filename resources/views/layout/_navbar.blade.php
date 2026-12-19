@@ -17,34 +17,11 @@
           </ul>
           <!--end::Start Navbar Links-->
 
-          <!--begin::Navbar Search-->
-          <form
-            class="navbar-search d-none d-md-block ms-3"
-            role="search"
-            action="./pages/search-results.html"
-          >
-            <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input
-                type="search"
-                id="navbar-search-input"
-                name="q"
-                class="form-control"
-                placeholder="Search…"
-                autocomplete="off"
-              />
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
-          </form>
-          <!--end::Navbar Search-->
-
           <!--begin::End Navbar Links-->
           <ul class="navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
             <li class="nav-item d-md-none">
-              <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
+              <a class="nav-link" href="{{ url('/search') }}" aria-label="Search">
                 <i class="bi bi-search" aria-hidden="true"></i>
               </a>
             </li>

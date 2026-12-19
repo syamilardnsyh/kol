@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\CreatorListController;
@@ -10,6 +11,8 @@ use App\Http\Controllers\Creator;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/search', [SearchController::class, 'index'])->name('search');
 
 Route::get('/login', fn () =>view('auth.login'))->name('login');
 Route::post('/login', [AuthController::class, 'login']);
